@@ -7,8 +7,8 @@ Assigned with the *shader(nIndex) material star command
 | 0 | oBASE | Opaque default material. Uses texture TGA alpha channel as a self-illumination mask. Use the same TGA for diffuse and illumination, or another texture as the illumination mask. Does not require the illumination slider. | Variants: oBase (Opaque), cBase (Cutout), tBase (Translucent), pBase (Vertex Alpha), etBase (Emissive Translucent), epBase (Emissive Vertex Alpha), ADD_SPEC (Deprecated), tLAYER (Translucent layer), pLAYER (Vertex Alpha layer), vLAYER (Vertex layer), rbENV (Reflection blend environment), liquid (Procedural layer like water/lava), EMBM (Environment mapped bump mapping), TC* (Texture channel), rbSREFLECT (Dynamic spherical reflection). |
 | 1 | cBASE | Texture transparency using alpha clip. White pixels in alpha are opaque, black are fully transparent. No blending between. | Cutout |
 | 2 | tBASE | Texture transparency using alpha blending. Supports partial transparency but is not affected by light. | Translucent |
-| 3 | obsBASE | Deprecated early specular shader. | Opaque Blend Specular |
-| 4 | beoBASE | Deprecated early specular shader. | Blend Emissive Opaque with Specular Highlights |
+| 3 | obsBASE | Deprecated early specular shader. Remaps to oBASE | Opaque Blend Specular |
+| 4 | beoBASE | Deprecated early specular shader. Remaps to oBASE | Blend Emissive Opaque with Specular Highlights |
 | 5 | etbsBASE | Deprecated early specular shader. | Emissive Translucent Blended Specular |
 | 6 | oBASE_LERP_tLAYER | Composite transparent layering. Layer1 is alpha-clip transparent and layered over Base. | Used on `GOM_JPad00`, `goshcrate01`, `gosr_corcon`. |
 | 7 | cBASE_LERP_tLAYER | Composite + transparent decal overlay on transparent texture. Layer1 uses Base alpha mask as decal overlay. | |
