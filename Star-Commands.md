@@ -80,7 +80,7 @@ Assigned as a suffix to port_* portal names
 
 | Name    | Parameters | Description |
 |---------|-----------|-------------|
-| *mirror | NONE      |             |
-| *sound  | NONE      |             |
-| *oneway | NONE      |             |
+| *mirror | NONE      | Broken, non functional and likely chance to crash game |
+| *sound  | NONE      | Breaks portal rendering and does not block sound |
+| *oneway | NONE      | Broken, crash the game on level load |
 | *anti   | NONE      | Act as an occluder, will not render the contents of the cell on the other side of the portal |
