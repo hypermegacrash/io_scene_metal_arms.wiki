@@ -78,10 +78,9 @@ Assigned as a suffix to the names of lights
 ## Star Command Portals
 Assigned as a suffix to port_* portal names
 
-Note: These currently do nothing or may crash the game.
-| Name    | Parameters | Example Value | Description |
-|---------|-----------|---------------|-------------|
-| *mirror | NONE      |               |             |
-| *sound  | NONE      |               |             |
-| *oneway | NONE      |               |             |
-| *anti   | NONE      |               |             |
+| Name    | Parameters | Description |
+|---------|-----------|-------------|
+| *mirror | NONE      |             |
+| *sound  | NONE      |             |
+| *oneway | NONE      |             |
+| *anti   | NONE      | Act as an occluder, will not render the contents of the cell on the other side of the portal |
