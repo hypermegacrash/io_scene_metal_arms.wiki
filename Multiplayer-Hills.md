@@ -1,30 +1,46 @@
 # Multiplayer Hills
-___
 
-Multiplayer hills are special entities that only spawn in the multiplayer
-game modes "King of the Hill" and "Moving Hill".
+Multiplayer hills are special entities used exclusively in the **“King of the Hill”** and **“Moving Hill”** game modes.
 
-The hill is composed of two different entities working in tandem. One entity is
-responsible for the visual representation of the hill while another entity is responsible
-for the collision mesh used for determining when a player in standing in the hill.
+A hill is made up of **two separate entities** that work together:
 
-To set up a multiplayer hill in a wld file, there are two entities placed
-one on top of each other. The hill you see in game has a special name set up in it's gamedata like
+- **Visual Entity** - Handles the visible appearance of the hill  
+- **Collision Entity** - Detects when a player is standing inside the hill  
 
-    name = HillVisXX
+## Setup Instructions
 
-where XX is subsituted for a # like 00, 01, etc... The collision of the hill is a
-seperate entity that similarily has a specified name in it's gamedata set up like
+To create a multiplayer hill in your scene:
 
-    name = HillXX
-    
-where XX is subsituted for a # like 00, 01, etc... The collision and visual mesh entities
-are linked together when they share the same matching # in the suffix of their name property
-within the gamedata of the entities.
+1. Place **two entities** at the same location (stacked on top of each other):
+   - One for visuals  
+   - One for collision  
 
-The visual mesh is set to not be collidable with the player. The collision mesh
-on the other hand is set to not be drawn in the scene.
+2. Assign names in the entity gamedata using the following conventions:
 
-DO NOT set the collision mesh to have no collision. The game automatically
-applies the correct collision properties to the mesh as long as it has the correct
-naming scheme in the entities gamedata. 
+### Visual Entity
+```
+name = HillVisXX
+```
+
+### Collision Entity
+```
+name = HillXX
+```
+
+- Replace `XX` with a two-digit number (e.g., `00`, `01`, `02`, etc.)
+- The **visual and collision entities must share the same number** to be linked together
+
+## How It Works
+
+- The game links the visual and collision entities automatically when their `XX` suffix matches  
+- The **visual entity** is rendered in-game but does not interact with players  
+- The **collision entity** is invisible but used to detect player presence inside the hill  
+
+## Important Notes
+
+- The **visual entity must have collision disabled**
+- The **collision entity must not be visible in the scene**
+- **Do NOT disable collision on the collision entity**
+
+Metal Arms automatically assigns the correct collision behavior based on the entity’s naming convention. Disabling collision manually will break hill functionality.
+
