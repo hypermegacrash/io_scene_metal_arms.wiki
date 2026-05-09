@@ -80,6 +80,8 @@ A designer could place
 
 inside the same volume so both render simultaneously, even without portal connections.
 
+#### Slop Bucket
+
 There is an always rendered volume called the slop bucket. This volume contains all the level terrain that was not grouped within a cell. It is NOT recommended to have level terrain outside of a volume. As standing outside of any cell within a level will start a countdown timer than when finished will force the player to respawn.
 
 #### Workflow
