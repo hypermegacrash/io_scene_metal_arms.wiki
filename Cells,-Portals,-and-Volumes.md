@@ -7,6 +7,19 @@ When the camera is inside a cell, the engine renders the contents within that ce
 
 Cells are the foundation of FANG’s visibility and rendering system.
 
+#### Workflow
+
+A cell is most common created by adding a cube and scaling it's faces to the dimensions of a section of your level.
+
+In general you will want to balance the number of cells in your level accordingly as such to render as little level terrain required from any camera position. The less level terrain you need to render the more performant your level will be.
+
+The cell name must be prefixed with
+
+
+```
+cell_
+```
+
 ### Portals
 
 Cells can be connected together using **portals**.
@@ -90,7 +103,7 @@ The exporter will then index all cell objects in that collection into the same v
 
 Jaws will also render portals as flashing quads, portal colors come in 2 flavors.
 
-* Red- Manually placed portal created by a level designer in the DCC Tool
+* Red - Manually placed portal created by a level designer in the DCC Tool
 * Yellow - Auto Portal created automatically by the PASM compiler
 
 ### Example
