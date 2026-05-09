@@ -88,6 +88,11 @@ The exporter will then index all cell objects in that collection into the same v
 
 `Jaws` includes a cell visualization mode where each cell is displayed using a distinct debug color. Cells that are contained within the same volume will use the same color. However because the visualization palette is limited to 8 colors, colors are reused across different volumes. Two cells sharing the same color may not be connected or related while others might be. In practice these same colored cells that belong to different volumes are spaced far enough apart.
 
+Jaws will also render portals as flashing quads, portal colors come in 2 flavors.
+
+* Red- Manually placed portal created by a level designer in the DCC Tool
+* Yellow - Auto Portal created automatically by the PASM compiler
+
 ### Example
 
 The three dark blue cells belong to the same volume.
