@@ -19,6 +19,17 @@ A portal acts like a visibility window between two cells
 
 This allows the engine to efficiently render only the areas potentially visible to the player.
 
+#### Workflow
+
+A portal is created by creating a spline with 4 points representing each vertex of the portal to create a plane that lies on the face of two adjacent cells.
+
+The portal name must be prefixed with
+
+
+```
+port_
+```
+
 #### Example
 
 If Cell A connects to Cell B, and Cell B connects to Cell C
