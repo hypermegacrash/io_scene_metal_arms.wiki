@@ -63,7 +63,7 @@ If a cell is created in the DCC tool and is **not assigned to a volume**, it wil
 
 Two adjacent cells whose faces touch on the same plane will automatically create a portal between them called an `auto portal`. If a portal has been manually placed by a level designer, the manual portal will be used instead.
 
-### Volume Visibility Behavior
+#### Volume Visibility Behavior
 
 When the camera is inside a cell
 
@@ -82,7 +82,7 @@ inside the same volume so both render simultaneously, even without portal connec
 
 There is an always rendered volume called the slop bucket. This volume contains all the level terrain that was not grouped within a cell. It is NOT recommended to have level terrain outside of a volume. As standing outside of any cell within a level will start a countdown timer than when finished will force the player to respawn.
 
-## Workflow
+#### Workflow
 
 By default each cell will be grouped into it's own unique volume.
 
