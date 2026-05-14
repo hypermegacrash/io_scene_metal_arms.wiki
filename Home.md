@@ -14,3 +14,11 @@ io_scene_metal_arms is a Blender Addon for producing new 3D content for the game
 PASM is a file compiler that takes tool format assets and generates platform specific format assets. ( Xbox, GameCube, PS2 )
 
 PASM compiled assets are automatically packaged into the associated Master file / .mst ( Binary Archive Format ) for the given platform.
+
+## Installation
+
+The latest release of the addon can be found here: https://github.com/hypermegacrash/io_scene_metal_arms/releases
+
+You will want to grab the .zip file
+
+Within Blender navigate to Edit > Preferences > Get Extensions > Dropdown Arrow > Install From Disk... > Select your download of io_scene_metal_arms.zip
