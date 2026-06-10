@@ -1,11 +1,11 @@
 Color Motifs
 ---
 
-Motifs are shared color animations used by both materials and lights. Rather than storing separate color animations on individual objects, motifs reference entries within a global color animation table.
+Motifs are shared color animations used by both lights and materials. Rather than evaluating a color animation independently for every object, the engine maintains a set of global motif animations that can be referenced by many consumers.
 
 The color table is generated once during startup. During this process, every color value for every frame of every motif is precomputed and stored. At runtime, motifs do not perform any color calculations. Instead, they simply reference the appropriate entry in the precomputed table and advance through the animation frames.
 
-This allows a single animated color sequence to be shared across any number of lights and materials while minimizing runtime cost.
+This allows large numbers of lights and materials to share the same animation data while avoiding redundant color calculations.
 
 **NOTE: color motifs appear inconsistently across all platforms.**
 
@@ -14,14 +14,14 @@ Motif Assignment
 
 Motifs are assigned within the DCC tool as the `*motif` star command.
 
-The value supplied to the command is not a frame number. Instead, it acts as an index into a global motif table. Each motif occupies a contiguous range of indices, and those indices represent offset positions within the motif.
-
-For example, the Flame motif occupies indices 2–8. Assigning different values within that range causes an object to sample the same motif at different positions, allowing multiple lights or materials to share the animation while appearing phase shifted relative to one another.
+The assigned value selects a predefined motif variant from a global motif table. Many variants reference the same underlying animation but use different starting offsets within that animation cycle.
 
 In practice motifs are used to create gradients, waves, or color progression effects across groups of lights and materials.
 
 Motif Table
 ---
+
+Each motif contains 7 variants, all 7 variants use the same animation data. The only difference is the position within the animation cycle.
 
 Motif | Index Range
 -- | --
@@ -34,21 +34,21 @@ Pulsate Medium | 42 - 48
 Pulsate High | 50 - 56
 Rocket | 58 - 64
 
-Each motif occupies a predefined range within the global motif table.
-
 ### Example
 
 For the Flame motif...
 
-Index | Offset
--- | --
-2 | Beginning of the motif
-3 | Offset +1
-4 | Offset +2
-... | ...
-8 | Final offset position
+| Variant | Offset    |
+| ------- | --------- |
+| 2  | 1/8 cycle |
+| 3  | 2/8 cycle |
+| 4  | 3/8 cycle |
+| 5  | 4/8 cycle |
+| 6  | 5/8 cycle |
+| 7  | 6/8 cycle |
+| 8  | 7/8 cycle |
 
-This allows neighboring lights or materials to share a motif while displaying different colors at the same moment in time.
+This allows groups of lights or materials, such as a collection of torches to appear unique while still sharing a single animation source.
 
 Runtime Behavior
 ---
@@ -74,8 +74,6 @@ Over time, artists also adopted a gradient based workflow that achieved similar 
 
 Known Usage
 ---
-
-One confirmed usage of motifs can be found during the General Corrosive encounter on the space station, where the lights surrounding his charging area use motif driven color animation.
 
 **NOTE: The effect as it appears in this video will appear differently depending on the platform.**
 
