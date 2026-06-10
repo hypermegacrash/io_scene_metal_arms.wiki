@@ -66,6 +66,7 @@ No color interpolation or animation evaluation occurs at runtime. The system sim
 Because all consumers reference the same table, a single motif animation can drive any number of lights and materials with minimal overhead.
 
 Background
+---
 
 Motifs were originally introduced as a more artist-driven alternative to hardcoded color effects. Rather than requiring programmers to implement new animation behaviors, artists could select and offset predefined motifs to create a variety of visual effects.
 
