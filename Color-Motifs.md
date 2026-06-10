@@ -16,9 +16,9 @@ Motifs are assigned within the DCC tool as the `*motif` star command.
 
 The value supplied to the command is not a frame number. Instead, it acts as an index into a global motif table. Each motif occupies a contiguous range of indices, and those indices represent offset positions within the motif.
 
-For example, the Flame motif occupies indices 2–8. Assigning different values within that range causes an object to sample the same motif at different positions, allowing multiple lights or materials to share the animation while appearing phase-shifted relative to one another.
+For example, the Flame motif occupies indices 2–8. Assigning different values within that range causes an object to sample the same motif at different positions, allowing multiple lights or materials to share the animation while appearing phase shifted relative to one another.
 
-This mechanism is commonly used to create gradients, waves, or color progression effects across groups of objects.
+In practice motifs are used to create gradients, waves, or color progression effects across groups of lights and materials.
 
 Motif Table
 ---
@@ -55,7 +55,7 @@ Runtime Behavior
 
 At startup, the engine generates a global table containing every color value for every frame of every motif.
 
-During gameplay, motif updates consist of the following
+During gameplay, motif updates consist of the following...
 
 - Looking up the current color from the precomputed table.
 - Advancing to the next frame in the motif animation.
@@ -68,14 +68,14 @@ Because all consumers reference the same table, a single motif animation can dri
 Background
 ---
 
-Motifs were originally introduced as a more artist-driven alternative to hardcoded color effects. Rather than requiring programmers to implement new animation behaviors, artists could select and offset predefined motifs to create a variety of visual effects.
+Motifs were originally introduced as a more artist driven alternative to hardcoded color effects. Rather than requiring programmers to implement new animation behaviors, artists could select and offset predefined motifs to create a variety of visual effects.
 
-Over time, artists also adopted a gradient-based workflow that achieved similar results by scrolling a secondary UV set across a gradient texture. This approach provided additional artistic flexibility and reduced reliance on motif-based effects in some content.
+Over time, artists also adopted a gradient based workflow that achieved similar results by scrolling a secondary UV set across a gradient texture. This approach provided additional artistic flexibility and reduced reliance on motif based effects in some content.
 
 Known Usage
 ---
 
-One confirmed usage of motifs can be found during the General Corrosive encounter on the space station, where the lights surrounding his charging area use motif-driven color animation.
+One confirmed usage of motifs can be found during the General Corrosive encounter on the space station, where the lights surrounding his charging area use motif driven color animation.
 
 **NOTE: The effect as it appears in this video will appear differently depending on the platform.**
 
