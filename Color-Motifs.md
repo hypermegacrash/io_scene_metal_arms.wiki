@@ -81,6 +81,8 @@ One confirmed usage of motifs can be found during the General Corrosive encounte
 
 https://github.com/user-attachments/assets/a6db9b69-6ac0-4568-a57f-cf0a366f168c
 
+https://github.com/user-attachments/assets/d3019885-2836-4f27-b72a-07b9958d0372
+
 Example blend file for motifs
 ---
 
