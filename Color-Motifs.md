@@ -3,7 +3,7 @@ Color Motifs
 
 Motifs are shared color animations used by both lights and materials. Rather than evaluating a color animation independently for every object, the engine maintains a set of global motif animations that can be referenced by many consumers.
 
-The color table is generated once during startup. During this process, every color value for every frame of every motif is precomputed and stored. At runtime, motifs do not perform any color calculations. Instead, they simply reference the appropriate entry in the precomputed table and advance through the animation frames.
+The motif color table is dynamically updated every frame.
 
 This allows large numbers of lights and materials to share the same animation data while avoiding redundant color calculations.
 
@@ -14,7 +14,7 @@ Motif Assignment
 
 Motifs are assigned within the DCC tool as the `*motif` star command.
 
-The assigned value selects a predefined motif variant from a global motif table. Many variants reference the same underlying animation but use different starting offsets within that animation cycle.
+The assigned value selects a motif variant from a global motif table. Many variants reference the same underlying animation but use different starting offsets within that animation.
 
 In practice motifs are used to create gradients, waves, or color progression effects across groups of lights and materials.
 
@@ -40,35 +40,20 @@ For the Flame motif...
 
 | Variant | Offset    |
 | ------- | --------- |
-| 2  | 1/8 cycle |
-| 3  | 2/8 cycle |
-| 4  | 3/8 cycle |
-| 5  | 4/8 cycle |
-| 6  | 5/8 cycle |
-| 7  | 6/8 cycle |
-| 8  | 7/8 cycle |
+| 2  | 1/8 |
+| 3  | 2/8 |
+| 4  | 3/8 |
+| 5  | 4/8 |
+| 6  | 5/8 |
+| 7  | 6/8 |
+| 8  | 7/8 |
 
-This allows groups of lights or materials, such as a collection of torches to appear unique while still sharing a single animation source.
-
-Runtime Behavior
----
-
-At startup, the engine generates a global table containing every color value for every frame of every motif.
-
-During gameplay, motif updates consist of the following...
-
-- Looking up the current color from the precomputed table.
-- Advancing to the next frame in the motif animation.
-- Wrapping back to the beginning when the end of the motif is reached.
-
-No color interpolation or animation evaluation occurs at runtime. The system simply indexes into precomputed color data.
-
-Because all consumers reference the same table, a single motif animation can drive any number of lights and materials with minimal overhead.
+This allows groups of lights or materials, such as a collection of torches to appear unique while still sharing a single motif animation source.
 
 Background
 ---
 
-Motifs were originally introduced as a more artist driven alternative to hardcoded color effects. Rather than requiring programmers to implement new animation behaviors, artists could select and offset predefined motifs to create a variety of visual effects.
+Motifs were originally introduced as a more artist driven alternative to hardcoded color effects. Rather than requiring programmers to implement new animation behaviors, artists could select predefined motifs to create a variety of visual effects.
 
 Over time, artists also adopted a gradient based workflow that achieved similar results by scrolling a secondary UV set across a gradient texture. This approach provided additional artistic flexibility and reduced reliance on motif based effects in some content.
 
