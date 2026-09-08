@@ -6,7 +6,7 @@ When creating a link between two nodes in MAI, you can configure AI Hazard flags
 
 When enabled, the link can be traversed as long as the specified hazard entity is alive in the world.
 
-### Example
+Example
 
 In the following example, the bridge is a mesh entity named `hwalkway1`. There are links with a hazard name of `hwalkway1` and the `Bridge` flag set.
 
@@ -48,7 +48,11 @@ For example, if the hazard name is `Blockage_01`, the AI can **NOT** use the lin
 
 [ai_hazard_destructable_obstacle.webm](https://github.com/user-attachments/assets/4ddfb4f2-dc78-4382-8b45-1bca0f57cfcc)
 
-# Advanced setup
+## Advanced setup
+
+It is possible to create advanced behavior by combining both `Bridge` and `Destructable Obstacle` links to create alternative travel nodes a bot can take.
+
+In the following example, when the bridge is destroyed a new node path from jumping from one end to the other is now allowed for the bot to take.
 
 [ai_hazard_advanced.webm](https://github.com/user-attachments/assets/b51c83bd-45df-42a1-9847-71e8c787d5f7)
 
